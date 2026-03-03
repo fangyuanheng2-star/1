@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网址上新监控</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>商品上新实时监控</h1>
+      <p class="desc">支持直接粘贴网址，设置刷新周期与监控时长后开始监控。</p>
+
+      <section class="card">
+        <h2>监控配置</h2>
+        <div class="form-grid">
+          <label>
+            监控网址
+            <input id="targetUrl" type="url" placeholder="粘贴要监控的页面网址（http/https）" />
+          </label>
+          <label>
+            刷新周期（秒）
+            <input id="pollInterval" type="number" min="5" max="3600" value="90" />
+          </label>
+          <label>
+            监控时长（小时）
+            <input id="durationHours" type="number" min="1" max="720" value="24" />
+          </label>
+        </div>
+        <button id="startBtn">开始监控</button>
+        <p id="configMsg" class="desc"></p>
+      </section>
+
+      <section class="card">
+        <h2>监控状态</h2>
+        <div class="status-grid">
+          <div><strong>当前网址：</strong><span id="currentTarget">-</span></div>
+          <div><strong>监控状态：</strong><span id="activeState">-</span></div>
+          <div><strong>开始时间：</strong><span id="startedAt">-</span></div>
+          <div><strong>结束时间：</strong><span id="endsAt">-</span></div>
+          <div><strong>最近检查：</strong><span id="lastChecked">-</span></div>
+          <div><strong>已发现商品：</strong><span id="totalProducts">-</span></div>
+          <div><strong>最后错误：</strong><span id="lastError">无</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>最新上新</h2>
+        <ul id="newList" class="new-list"></ul>
+        <p id="emptyTip">暂无新增商品，保持监听中…</p>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
